@@ -10,17 +10,19 @@ base_theme <- theme_minimal() +
     axis.text = element_text(color = "black")
   )
 
-possible_paths <- c("Boxplots/ensayo_pi.csv", "boxplots/ensayo_pi.csv", "ensayo_pi.csv")
-found <- possible_paths[file.exists(possible_paths)]
-if (length(found) == 0) {
+#possible_paths <- c("Boxplots/ensayo_pi.csv", "boxplots/ensayo_pi.csv", "ensayo_pi.csv")
+#found <- possible_paths[file.exists(possible_paths)]
+#if (length(found) == 0) {
   stop(paste0("No se encontró 'ensayo_pi.csv' en ninguna de las rutas esperadas: ", paste(possible_paths, collapse = ", ")))
 }
-datos_path <- found[1]
-message(paste0("Leyendo datos desde: ", datos_path))
-datos <- read.csv(file = datos_path, header=TRUE, sep=";", dec = ".")
+#datos_path <- found[1]
+#message(paste0("Leyendo datos desde: ", datos_path))
+#
+datos <- read.csv(file = "C:/Repositorios/citrus/Boxplots/ensayo_pi.csv", header=TRUE, sep=";", dec = ".")
 # Filtrar solo los portainjertos relevantes: 75AB y troyer
 datos <- datos %>%
   filter(pi %in% c("75AB", "troyer"))
+datos
 
 datos <- datos %>%
   mutate(
